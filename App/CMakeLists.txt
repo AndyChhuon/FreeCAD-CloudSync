@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 
 set(CloudSync_LIBS
-    FreeCADApp
+        FreeCADApp
 )
 
 SET(CloudSync_SRCS
-    AppCloudSync.cpp
-    PreCompiled.h
+        AppCloudSync.cpp
+        PreCompiled.h
+        SyncState.cpp
+        SyncState.h
 )
 
 add_library(CloudSync SHARED ${CloudSync_SRCS})

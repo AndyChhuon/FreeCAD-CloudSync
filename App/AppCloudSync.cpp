@@ -23,20 +23,19 @@
  ***************************************************************************/
 
 
+#include "SyncState.h"
+
+
 #include <App/Application.h>
-#include <App/Document.h>
 
 #include <Python.h>
 
 
-#include <Base/Console.h>
 #include <Base/Interpreter.h>
 #include <Base/PyObjectBase.h>
 
 #include <CXX/Extensions.hxx>
 #include <CXX/Objects.hxx>
-namespace sp = std::placeholders;
-
 
 namespace CloudSync
 {
@@ -63,18 +62,13 @@ PyObject* initModule()
 
 }  // namespace CloudSync
 
-void slotNewDocument(const App::Document& Doc, bool isMainDoc)
-{
-    Base::Console().message("CloudSync: new document '{}' (label '{}', main={})\n",
-                        Doc.getName(), Doc.Label.getValue(), isMainDoc);
-}
-
 /* Python entry */
 PyMOD_INIT_FUNC(CloudSync)
 {
-    App::GetApplication().signalNewDocument.connect(&slotNewDocument);
 
     PyObject* mod = CloudSync::initModule();
-    Base::Console().log("Loading CloudSync module... done\n");
+
+    static auto* syncManager = new CloudSync::SyncManager();
+    (void)syncManager;
     PyMOD_Return(mod);
 }
